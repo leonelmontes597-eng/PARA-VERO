@@ -1,130 +1,401 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1" />
-  <title>Para Vero 🌻</title>
-  <meta name="theme-color" content="#060402" />
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Para Vero</title>
+<meta name="description" content="Una carta para ti.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Homemade+Apple&family=Caveat:wght@500&display=swap" rel="stylesheet">
+<style>
+/* ===== VARIABLES Y BASE ===== */
+:root{
+  --noche:#1b1512;
+  --sepia:#2b211c;
+  --papel:#f4ecdd;
+  --papel-2:#ece1cc;
+  --tinta:#3a2c24;
+  --tinta-suave:#6d5a4c;
+  --cera:#7a2e2a;
+  --dorado:#c9a46a;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  background:radial-gradient(ellipse at 50% 30%, #33271f 0%, var(--noche) 70%);
+  color:var(--tinta);
+  font-family:'Cormorant Garamond', Georgia, serif;
+  min-height:100vh;
+  overflow-x:hidden;
+}
+/* grano suave tipo foto antigua */
+body::after{
+  content:"";position:fixed;inset:0;pointer-events:none;z-index:50;opacity:.08;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
 
-  <!-- Tipografías cálidas y elegantes -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Petit+Formal+Script&display=swap" rel="stylesheet" />
+/* ===== PÉTALOS QUE CAEN ===== */
+.petalos{position:fixed;inset:0;pointer-events:none;z-index:1;overflow:hidden}
+.petalo{
+  position:absolute;top:-20px;width:9px;height:12px;border-radius:60% 0 60% 0;
+  background:linear-gradient(135deg,#b98a7e,#8c5f55);opacity:.45;
+  animation:caer linear infinite;
+}
+@keyframes caer{
+  0%{transform:translate(0,-20px) rotate(0)}
+  50%{transform:translate(40px,50vh) rotate(180deg)}
+  100%{transform:translate(-20px,105vh) rotate(360deg)}
+}
 
-  <!-- Estilos -->
-  <link rel="stylesheet" href="css/main.css" />
-  <link rel="stylesheet" href="css/flowers.css" />
-  <link rel="stylesheet" href="css/animations.css" />
-  <link rel="stylesheet" href="css/responsive.css" />
+/* ===== PORTADA ===== */
+.portada{
+  position:fixed;inset:0;z-index:10;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  padding:24px;text-align:center;
+  transition:opacity 1.6s ease, visibility 1.6s;
+}
+.portada.oculta{opacity:0;visibility:hidden}
+.portada h1{
+  font-family:'Homemade Apple', cursive;font-weight:400;
+  color:var(--papel);font-size:clamp(1.6rem,6vw,2.6rem);
+  opacity:0;animation:aparecer 2.5s .6s forwards;
+}
+.portada .frase{
+  color:#cdbba3;font-style:italic;font-size:clamp(1.05rem,3.6vw,1.3rem);
+  max-width:420px;margin:22px auto 44px;line-height:1.5;
+  opacity:0;animation:aparecer 2.5s 2s forwards;
+}
+
+/* ===== SOBRE ===== */
+.sobre{
+  position:relative;width:min(300px,78vw);aspect-ratio:3/2;cursor:pointer;
+  opacity:0;animation:aparecer 2s 3.2s forwards;
+  filter:drop-shadow(0 18px 30px rgba(0,0,0,.55));
+}
+.sobre .cuerpo{
+  position:absolute;inset:0;border-radius:4px;
+  background:linear-gradient(160deg,#e9dfcc,#d8c9ae);
+}
+.sobre .solapa{
+  position:absolute;top:0;left:0;right:0;height:62%;
+  background:linear-gradient(180deg,#e2d5bd,#cfbe9f);
+  clip-path:polygon(0 0,100% 0,50% 100%);
+  transform-origin:top;transition:transform 1.1s ease;z-index:3;
+}
+.sobre .lados{
+  position:absolute;inset:0;z-index:2;border-radius:4px;
+  background:
+    linear-gradient(to top right,#d6c6a8 49.5%,transparent 50%) left bottom/50% 100% no-repeat,
+    linear-gradient(to top left,#d1c0a1 49.5%,transparent 50%) right bottom/50% 100% no-repeat;
+}
+.sobre .sello{
+  position:absolute;left:50%;top:52%;transform:translate(-50%,-50%);
+  width:52px;height:52px;border-radius:50%;z-index:4;
+  background:radial-gradient(circle at 35% 35%,#9c3f39,var(--cera) 60%,#5a1f1c);
+  box-shadow:0 2px 6px rgba(0,0,0,.4), inset 0 0 0 4px rgba(0,0,0,.12);
+  display:flex;align-items:center;justify-content:center;
+  font-family:'Homemade Apple',cursive;color:#e8c9b5;font-size:1.1rem;
+  transition:opacity .6s;
+}
+.sobre .flor{position:absolute;right:-26px;top:-34px;width:90px;z-index:5;opacity:.85;transform:rotate(18deg)}
+.sobre.abierto .solapa{transform:rotateX(180deg)}
+.sobre.abierto .sello{opacity:0}
+.sobre:hover{transform:translateY(-3px);transition:transform .4s}
+.toca{
+  margin-top:30px;color:#a8957c;font-size:1rem;letter-spacing:.18em;text-transform:uppercase;
+  opacity:0;animation:aparecer 2s 4.2s forwards, latir 2.8s 6s ease-in-out infinite;
+}
+@keyframes aparecer{to{opacity:1}}
+@keyframes latir{0%,100%{opacity:1}50%{opacity:.4}}
+
+/* ===== CARTA ===== */
+.carta-wrap{
+  position:relative;z-index:5;
+  padding:70px 16px 40px;display:none;
+}
+.carta-wrap.visible{display:block}
+.carta{
+  max-width:680px;margin:0 auto;padding:clamp(34px,7vw,70px) clamp(24px,7vw,72px);
+  background:
+    radial-gradient(ellipse at 10% 0%,rgba(180,150,110,.18),transparent 55%),
+    radial-gradient(ellipse at 90% 100%,rgba(160,125,85,.2),transparent 55%),
+    linear-gradient(var(--papel),var(--papel-2));
+  border-radius:3px;
+  box-shadow:0 30px 60px rgba(0,0,0,.55), inset 0 0 80px rgba(140,105,70,.18);
+  position:relative;
+  opacity:0;transform:translateY(40px);
+  transition:opacity 1.6s ease, transform 1.6s ease;
+}
+.carta.entra{opacity:1;transform:none}
+.carta .fecha{
+  text-align:right;color:var(--tinta-suave);font-style:italic;font-size:1rem;margin-bottom:28px;
+}
+.carta .saludo{
+  font-family:'Homemade Apple',cursive;font-size:clamp(1.25rem,4.4vw,1.6rem);
+  line-height:1.9;margin-bottom:26px;color:#2f231c;
+}
+.carta p{
+  font-size:clamp(1.12rem,3.7vw,1.28rem);line-height:1.85;margin-bottom:1.05em;
+  text-align:left;color:var(--tinta);
+  opacity:0;transform:translateY(14px);filter:blur(2px);
+  transition:opacity 1.4s ease, transform 1.4s ease, filter 1.4s ease;
+}
+.carta p.ve{opacity:1;transform:none;filter:none}
+
+/* líneas destacadas */
+.carta p.destacada{
+  text-align:center;font-style:italic;font-size:clamp(1.2rem,4vw,1.42rem);
+  color:#4a3428;margin:1.6em 0;
+}
+.carta p.recuerdo{
+  border-left:2px solid var(--dorado);padding-left:18px;font-style:italic;color:#4a3428;
+}
+.carta p.pregunta{
+  font-family:'Caveat',cursive;font-size:clamp(1.45rem,5vw,1.75rem);color:#5b4133;margin-top:1.6em;
+}
+.separador{
+  text-align:center;color:var(--dorado);letter-spacing:.6em;margin:2.2em 0;opacity:.8;
+}
+.firma{
+  margin-top:42px;text-align:right;
+}
+.firma .adios{font-family:'Homemade Apple',cursive;font-size:clamp(1.15rem,4vw,1.45rem);line-height:2}
+.firma .nombre{font-family:'Homemade Apple',cursive;font-size:clamp(1.4rem,5vw,1.9rem);margin-top:8px}
+
+/* ===== CIERRE ===== */
+.cierre{
+  position:relative;z-index:5;min-height:90vh;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  text-align:center;padding:60px 24px;
+}
+.vela{position:relative;width:26px;height:80px;margin-bottom:46px}
+.vela .cera-vela{position:absolute;bottom:0;width:26px;height:56px;border-radius:4px 4px 2px 2px;background:linear-gradient(90deg,#d9cbb2,#f1e7d6,#cdbda2)}
+.vela .llama{
+  position:absolute;left:50%;bottom:54px;width:12px;height:24px;margin-left:-6px;
+  border-radius:50% 50% 50% 50%/60% 60% 40% 40%;
+  background:radial-gradient(ellipse at 50% 75%,#fff6d8,#ffc36b 45%,#e0782f 75%,transparent 80%);
+  animation:titilar 2.6s ease-in-out infinite;transform-origin:bottom center;
+}
+.vela::before{
+  content:"";position:absolute;left:50%;bottom:40px;width:220px;height:220px;margin-left:-110px;
+  border-radius:50%;background:radial-gradient(circle,rgba(255,190,110,.22),transparent 65%);
+  animation:brillo 3.5s ease-in-out infinite;
+}
+@keyframes titilar{0%,100%{transform:scale(1) rotate(-1deg)}30%{transform:scale(1.06,.95) rotate(2deg)}60%{transform:scale(.96,1.05) rotate(-2deg)}}
+@keyframes brillo{0%,100%{opacity:.8}50%{opacity:1}}
+.cierre h2{
+  font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:400;
+  color:var(--papel);font-size:clamp(1.5rem,5.4vw,2.2rem);max-width:520px;line-height:1.4;
+}
+.cierre small{display:block;margin-top:26px;color:#9d8a73;font-size:1.05rem;letter-spacing:.08em}
+.cierre .releer{
+  margin-top:48px;background:none;border:1px solid #6e5b48;color:#bba78e;
+  font-family:inherit;font-size:1rem;padding:10px 26px;border-radius:30px;cursor:pointer;letter-spacing:.1em;
+}
+.cierre .releer:hover{border-color:var(--dorado);color:var(--papel)}
+.cierre > *{opacity:0;transition:opacity 2s ease}
+.cierre.ve > *{opacity:1}
+.cierre.ve h2{transition-delay:.8s}
+.cierre.ve small{transition-delay:1.8s}
+.cierre.ve .releer{transition-delay:2.8s}
+</style>
 </head>
 <body>
 
-  <!-- Precargador con semilla latiendo (evita el flash inicial) -->
-  <div id="preload"><div class="brote"></div></div>
+<!-- PÉTALOS -->
+<div class="petalos" id="petalos"></div>
 
-  <!-- Lienzos -->
-  <canvas id="fireflies-canvas"></canvas>
-  <canvas id="particles-canvas"></canvas>
-  <canvas id="trail-canvas"></canvas>
+<!-- PORTADA -->
+<section class="portada" id="portada">
+  <h1>Vero :) Mi Vero...</h1>
+  <p class="frase">Hay abrazos que uno imagina repetir miles de veces, sin saber que serán los últimos.</p>
 
-  <!-- Jardín (flores que aparecen alrededor) -->
-  <div id="jardin"></div>
-
-  <!-- Girasol protagonista (crece desde la semilla) -->
-  <div id="girasol-principal"></div>
-
-  <!-- ================= ESCENAS ================= -->
-  <main id="escenas">
-
-    <!-- ESCENA 1 -->
-    <section id="escena-intro" class="escena">
-      <div class="contenido parallax" data-depth="1.4"></div>
-      <button id="btn-descubrir" class="btn">Descubrir</button>
-    </section>
-
-    <!-- ESCENA 2 -->
-    <section id="escena-semilla" class="escena">
-      <div class="semilla-luz"></div>
-      <div class="contenido"></div>
-    </section>
-
-    <!-- ESCENA 3 + 4 -->
-    <section id="escena-jardin" class="escena">
-      <div class="contenido"></div>
-    </section>
-
-    <!-- ESCENA 5 -->
-    <section id="escena-nombre" class="escena">
-      <div class="contenido"></div>
-    </section>
-
-    <!-- ESCENA 6 -->
-    <section id="escena-corazon" class="escena">
-      <div class="glow-hueco"></div>
-      <div class="contenido"></div>
-    </section>
-
-    <!-- ESCENA 7 -->
-    <section id="escena-fotos" class="escena">
-      <div class="contenido">
-        <p class="galeria-titulo">Toca un recuerdo para verlo 🌻</p>
-        <div id="video-galeria"></div>
-        <div class="galeria-continuar"></div>
-      </div>
-    </section>
-
-    <!-- ESCENA 8 -->
-    <section id="escena-carta" class="escena">
-      <div id="sobre">
-        <div class="tapa-sobre">
-          <div class="sello">V</div>
-          <div class="pista">Toca para abrir</div>
-        </div>
-      </div>
-      <div id="carta-hoja"></div>
-    </section>
-
-    <!-- ESCENA 9 -->
-    <section id="escena-sorpresa" class="escena">
-      <div class="contenido"></div>
-      <div id="caja">
-        <div class="lazo">🎀</div>
-        <div class="tapa"></div>
-        <div class="cuerpo"></div>
-      </div>
-    </section>
-
-    <!-- ESCENA 10 -->
-    <section id="escena-final" class="escena">
-      <div class="contenido"></div>
-    </section>
-
-  </main>
-
-  <!-- Capas cinematográficas -->
-  <div id="vineta"></div>
-  <div id="grano"></div>
-  <div class="letterbox top"></div>
-  <div class="letterbox bottom"></div>
-
-  <!-- Reproductor de un recuerdo (se abre al tocar un video) -->
-  <div id="video-player">
-    <video id="vp-video" playsinline></video>
-    <p id="vp-frase"></p>
-    <div id="vp-acciones">
-      <button id="vp-close" class="btn">Volver a los recuerdos</button>
-    </div>
+  <div class="sobre" id="sobre" role="button" aria-label="Abrir la carta" tabindex="0">
+    <div class="cuerpo"></div>
+    <div class="lados"></div>
+    <div class="solapa"></div>
+    <div class="sello">V</div>
+    <!-- ramita de flores secas -->
+    <svg class="flor" viewBox="0 0 100 100" aria-hidden="true">
+      <path d="M20 95 Q45 60 70 18" stroke="#7d6a52" stroke-width="2" fill="none"/>
+      <path d="M38 70 Q30 55 22 50" stroke="#7d6a52" stroke-width="1.5" fill="none"/>
+      <path d="M52 48 Q62 40 72 42" stroke="#7d6a52" stroke-width="1.5" fill="none"/>
+      <g fill="#b48b7f"><circle cx="70" cy="16" r="5"/><circle cx="76" cy="22" r="4"/><circle cx="64" cy="12" r="3.5"/></g>
+      <g fill="#c9b49a"><circle cx="22" cy="49" r="4"/><circle cx="17" cy="45" r="3"/><circle cx="73" cy="42" r="3.5"/><circle cx="78" cy="38" r="2.6"/></g>
+      <g fill="#9a7a8c"><circle cx="45" cy="60" r="2.4"/><circle cx="58" cy="35" r="2.2"/></g>
+    </svg>
   </div>
+  <p class="toca">Toca la carta</p>
+</section>
 
-  <!-- Indicador de avance -->
-  <div id="progreso"></div>
+<!-- CARTA -->
+<main class="carta-wrap" id="cartaWrap">
+  <article class="carta" id="carta">
+    <div class="fecha">Huancayo, diciembre de 2026</div>
+    <div class="saludo">Vero :) Mi Vero...<br>Mi gran amiga Vero.</div>
 
-  <!-- Scripts (orden importa) -->
-  <script src="js/config.js"></script>
-  <script src="js/audio.js"></script>
-  <script src="js/particles.js"></script>
-  <script src="js/flowers.js"></script>
-  <script src="js/transitions.js"></script>
-  <script src="js/app.js"></script>
+    <p>No sé cómo comenzar esta carta, ni siquiera sé si encontraré las palabras suficientes para expresar todo lo que llevo dentro. Hoy me siento frente a esta pantalla con los ojos llenos de lágrimas, intentando escribir algo que jamás imaginé que tendría que escribirte: una despedida.</p>
+    <p>Créeme que he borrado y vuelto a escribir estas líneas muchas veces. No porque no tenga nada que decirte, sino porque tengo demasiado que decir y ninguna palabra parece ser suficiente para explicar lo que estoy sintiendo.</p>
+
+    <p class="pregunta">¿Recuerdas aquella vez que nos vimos en Lima?</p>
+    <p>Hay un recuerdo que se ha quedado guardado en mi corazón y que probablemente nunca olvidaré. Cuando llegó el momento de despedirnos y te di aquel abrazo, mientras te tenía entre mis brazos, en mi mente dije:</p>
+    <p class="destacada">«Este es el primero de muchísimos, muchísimos, muchísimos abrazos que todavía nos quedan por darnos».</p>
+    <p>Me imaginaba que volveríamos a encontrarnos, que habría más despedidas acompañadas de abrazos, más momentos juntos, más fotografías y más recuerdos que algún día miraríamos con una sonrisa.</p>
+    <p class="destacada">Jamás se me pasó por la cabeza que aquel abrazo podría ser el primero y el último.</p>
+    <p>Qué triste es pensar que mientras yo imaginaba todos esos futuros abrazos, la vida estaba escribiendo una historia completamente diferente para nosotros.</p>
+    <p>Hoy me cuesta aceptar que quizás no volveré a verte en persona, que no volveré a tenerte frente a mí, que no podré abrazarte nuevamente y decirte cuánto me alegra tenerte cerca.</p>
+    <p>Si hubiera sabido que aquel momento sería tan especial, probablemente te habría abrazado un poquito más fuerte, habría querido detener el tiempo unos segundos y habría guardado cada detalle de aquel encuentro para recordarlo precisamente en un día como hoy.</p>
+    <p>Pero las cosas no siempre suceden como uno las imagina.</p>
+
+    <div class="separador">· · ·</div>
+
+    <p>Vero, te juro que no quiero despedirme de ti. No quiero escribir esta carta, no quiero acostumbrarme a tu ausencia, no quiero que nuestras conversaciones se conviertan en recuerdos ni que tu nombre deje de aparecer en mis días.</p>
+    <p class="recuerdo">No quiero pasar de preguntarte cómo estás a solamente preguntarme si estarás bien.</p>
+    <p>No quiero imaginar que habrá días en los que tengas algo bonito que contar y yo ya no estaré ahí para escucharte. Tampoco quiero pensar que poco a poco nos convertiremos en dos personas que alguna vez compartieron tantas cosas y que ahora apenas saben una de la otra.</p>
+    <p>Pero, por más que me duela reconocerlo, siento que ha llegado el momento de dar un paso al costado.</p>
+    <p>Sé lo importante que es tu familia para ti. Sé lo mucho que los quieres y lo unida que siempre has sido a ellos. Por eso me duele tanto saber que toda esta situación ha terminado afectando algo tan importante en tu vida.</p>
+    <p>Nunca quise convertirme en una preocupación para ti, mucho menos en una razón para que tuvieras problemas con las personas que más amas.</p>
+    <p>Jamás fue mi intención que tuvieras que enfrentarte a tu familia por mí, que terminaras llorando o que sintieras que estabas perdiendo esa tranquilidad que siempre has tenido en tu hogar.</p>
+    <p>Y aunque quisiera encontrar una manera de solucionar todo sin tener que alejarme, hoy no consigo verla.</p>
+    <p>Por eso, después de pensarlo tanto, he decidido apartarme de tu vida y dejar de formar parte de esta situación.</p>
+    <p>No te voy a mentir, me está costando muchísimo. Porque una cosa es saber que quizás sea lo más conveniente y otra muy diferente es tener que hacerlo cuando todavía tienes tantas ganas de quedarte.</p>
+    <p class="destacada">Dicen que querer a alguien también significa saber dejarlo ir.</p>
+    <p>Nunca entendí completamente esa frase hasta ahora. Porque siempre pensé que cuando uno quiere a alguien, lo correcto era quedarse, luchar, buscar soluciones y encontrar la manera de que las cosas funcionaran.</p>
+    <p>Pero también estoy entendiendo que no todo se trata de lo que uno quiere. A veces hay circunstancias que nos superan y decisiones que duelen, incluso cuando se toman con las mejores intenciones.</p>
+    <p>No quiero que sientas que debes elegir entre tu familia y yo. No quiero que tengas que justificar tus sentimientos ni que vivas con la preocupación de que alguien se moleste porque hablamos o porque compartimos algún momento.</p>
+    <p>Quiero que vuelvas a estar tranquila. Que puedas abrazar a tu familia, conversar con ellos, compartir tus días y disfrutar de las personas que siempre han estado a tu lado.</p>
+    <p>Y aunque me duela no poder acompañarte en ese camino, deseo sinceramente que puedas recuperar esa tranquilidad.</p>
+
+    <div class="separador">· · ·</div>
+
+    <p>Ahora quiero hablarte de algo que quizás nunca te dije con la importancia que merecía.</p>
+    <p class="destacada">Gracias, Vero. Gracias por haber llegado a mi vida y por haber sido esa gran amiga que encontré en ti.</p>
+    <p>Gracias por escucharme, por tus consejos, por tus palabras y por cada momento en el que, sin darte cuenta, conseguiste hacerme sentir un poquito mejor.</p>
+    <p>Quizás nunca supiste realmente lo mucho que significó tu compañía para mí.</p>
+    <p>Hubo momentos en los que no estaba bien. Momentos en los que la depresión, los ataques de pánico y todos esos pensamientos que llevaba dentro hacían que mis días fueran bastante difíciles.</p>
+    <p>Había ocasiones en las que ni siquiera sabía cómo explicar lo que me sucedía, pero ahí estaban tus palabras, nuestras conversaciones y esa manera tan tuya de hacerme sentir acompañado.</p>
+    <p>No sabes cuánto agradezco que hayas estado presente en esos momentos.</p>
+    <p>Quizás para ti solamente eran conversaciones normales, mensajes cotidianos o pequeños consejos, pero para mí significaban mucho más. Eran momentos en los que encontraba un poquito de calma cuando sentía que todo dentro de mí era un caos.</p>
+    <p>Me ayudaste más de lo que imaginas y no quiero que eso quede sin agradecer.</p>
+    <p>Gracias por no hacerme sentir extraño por lo que estaba pasando. Gracias por escucharme incluso cuando no tenía mucho sentido lo que decía. Gracias por tu paciencia, por tu confianza y por permitirme conocer esa parte tan bonita de ti.</p>
+    <p>También quiero agradecerte por aquella sorpresa que me enviaste.</p>
+    <p>No tienes idea de lo que significó para mí recibir algo así. Recuerdo lo emocionado que estaba, porque fue un detalle que jamás había recibido de esa manera. Quizás no reaccioné como debía, quizás no encontré las palabras correctas en ese momento, pero quiero que sepas que lo guardo con muchísimo cariño.</p>
+    <p class="recuerdo">Son esas pequeñas cosas las que terminan convirtiéndose en recuerdos enormes.</p>
+    <p>Gracias por cada conversación, por cada risa, por cada ocurrencia, por cada buenos días, por cada momento en el que me hiciste sonreír y por todas esas pequeñas cosas que probablemente para ti fueron normales, pero que para mí tuvieron un significado especial.</p>
+    <p>Perdóname también por mis errores, por las veces que no supe expresarme, por mis silencios y por aquellas ocasiones en las que quizás no conseguí demostrarte correctamente lo importante que eras para mí.</p>
+    <p>Nunca tuve la intención de hacerte daño.</p>
+
+    <div class="separador">· · ·</div>
+
+    <p class="pregunta">¿Y sabes qué es lo que más me duele de todo esto?</p>
+    <p>Que todavía tenía tantas cosas imaginadas contigo.</p>
+    <p>Todavía quería volver a Lima, volver a verte, darte otro abrazo y comprobar que aquel encuentro no había sido solamente un bonito recuerdo.</p>
+    <p>Quería compartir más momentos, conocer más lugares contigo, escuchar tus historias, celebrar tus logros y estar presente cuando necesitaras a alguien.</p>
+    <p>Tenía tantas ganas de seguir conociéndote, de descubrir nuevas cosas de ti y de construir recuerdos que algún día pudiéramos recordar entre risas.</p>
+    <p class="destacada">Tenía tantos abrazos pendientes.<br>Tantas conversaciones que todavía no habíamos tenido.<br>Tantas fotografías que todavía no nos habíamos tomado.</p>
+    <p>Y tantos momentos que, aunque nunca llegaron, alguna vez imaginé que serían parte de nuestra historia.</p>
+    <p>Es triste despedirse de alguien, pero creo que también es triste despedirse de todas esas cosas que uno imaginó que algún día sucederían.</p>
+    <p>Hoy tengo que guardar esos pequeños sueños en un lugar de mi corazón donde solamente yo pueda visitarlos.</p>
+    <p>No sé qué recordarás de mí. Quizás alguna conversación, alguna ocurrencia, algún mensaje o simplemente aquella vez que nos encontramos en Lima.</p>
+    <p>Pero, por favor, nunca pienses que me arrepiento de haberte conocido.</p>
+    <p>Si pudiera regresar a aquel día en el que comenzamos a hablar, volvería a hacerlo. Volvería a conocerte, volvería a escuchar tus historias y volvería a disfrutar de cada uno de esos momentos.</p>
+    <p>Incluso sabiendo que hoy estaría escribiendo esta carta.</p>
+    <p>Porque, a pesar de cómo terminan las cosas, hay personas que hacen que ciertos capítulos de nuestra vida valgan completamente la pena.</p>
+    <p class="destacada">Y tú, Vero, eres una de esas personas para mí.</p>
+
+    <div class="separador">· · ·</div>
+
+    <p>No quiero que cargues con mi tristeza. Tampoco quiero que sientas que tienes que responder esta carta de alguna manera o que debes hacer algo para cambiar mi decisión.</p>
+    <p>Solamente quería que supieras todo esto, porque no quería irme sin agradecerte, sin pedirte perdón por mis errores y sin decirte lo importante que llegaste a ser para mí.</p>
+    <p>No sé si algún día nuestros caminos vuelvan a coincidir. No sé si en algún momento volveremos a conversar como antes o si simplemente terminaremos siendo un bonito recuerdo en la vida del otro.</p>
+    <p class="destacada">Lo único que deseo es que estés bien.</p>
+    <p>Que logres sacar adelante tu negocio, y sé que lo vas a hacer. Por favor, nunca te rindas, nunca, nunca, Vero. No va a ser fácil, pero tú puedes. Cumple todas las metas que me contaste, alcanza cada uno de tus sueños y conviértete en esa mujer que tanto deseas ser.</p>
+    <p>Que nunca te falten motivos para sonreír, personas que te quieran sinceramente y abrazos que te hagan sentir protegida.</p>
+    <p>Y cuando tengas un día difícil, espero que recuerdes lo valiosa que eres y que nunca dudes de todo lo bonito que tienes para ofrecerle al mundo.</p>
+    <p class="recuerdo">Cuida mucho de ti, mi Vero. Y, por favor, no dejes de sonreír.</p>
+    <p>Hoy me toca despedirme, aunque una parte de mí quisiera quedarse un poquito más.</p>
+    <p>Me voy con el recuerdo de aquella vez en Lima, con aquel abrazo que imaginé como el primero de muchos y que terminó convirtiéndose en un recuerdo que guardaré con muchísimo cariño.</p>
+    <p>Si alguna vez vuelves a pensar en mí, recuerda que hubo alguien que disfrutó muchísimo conocerte, que agradeció cada detalle y que fue verdaderamente feliz compartiendo una parte de su vida contigo.</p>
+    <p>Gracias por haber sido mi amiga, mi compañía y una persona tan especial en una etapa en la que necesitaba mucho cariño y comprensión.</p>
+    <p>No sé cómo se supone que uno se despide de alguien a quien todavía quiere tener en su vida.</p>
+    <p>Supongo que simplemente escribe, llora un poquito, respira profundo y acepta que hay historias que no siempre terminan como uno soñó.</p>
+    <p>Gracias por todo, Vero. Por lo que fuimos, por lo que compartimos y por todo aquello que, aunque nunca llegó a suceder, alguna vez imaginé contigo.</p>
+    <p class="destacada">Te deseo una vida llena de cosas bonitas.</p>
+    <p>Con todo mi cariño y con un abrazo que, aunque ya no pueda darte, me habría gustado que fuera eterno.</p>
+
+    <div class="firma">
+      <p class="adios">Adiós, mi Vero. :)</p>
+      <p>Con cariño,</p>
+      <p class="nombre">Leo.</p>
+    </div>
+  </article>
+
+  <!-- CIERRE -->
+  <section class="cierre" id="cierre">
+    <div class="vela"><div class="cera-vela"></div><div class="llama"></div></div>
+    <h2>Gracias por haber sido parte de mi historia.</h2>
+    <small>— Leo</small>
+    <button class="releer" onclick="window.scrollTo({top:0,behavior:'smooth'})">Volver a leer</button>
+  </section>
+</main>
+
+<script>
+/* ===== PÉTALOS ===== */
+(function(){
+  const cont=document.getElementById('petalos');
+  const n=window.innerWidth<600?10:16;
+  for(let i=0;i<n;i++){
+    const p=document.createElement('span');
+    p.className='petalo';
+    p.style.left=Math.random()*100+'vw';
+    p.style.animationDuration=(14+Math.random()*14)+'s';
+    p.style.animationDelay=(-Math.random()*25)+'s';
+    p.style.transform='scale('+(0.6+Math.random()*0.8)+')';
+    cont.appendChild(p);
+  }
+})();
+
+/* ===== ABRIR SOBRE ===== */
+const sobre=document.getElementById('sobre');
+const portada=document.getElementById('portada');
+const wrap=document.getElementById('cartaWrap');
+const carta=document.getElementById('carta');
+let abierto=false;
+function abrir(){
+  if(abierto) return; abierto=true;
+  sobre.classList.add('abierto');
+  setTimeout(()=>portada.classList.add('oculta'),1300);
+  setTimeout(()=>{
+    wrap.classList.add('visible');
+    window.scrollTo(0,0);
+    requestAnimationFrame(()=>carta.classList.add('entra'));
+    observar();
+  },2200);
+}
+sobre.addEventListener('click',abrir);
+sobre.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' ')abrir();});
+
+/* ===== PÁRRAFOS QUE APARECEN DESPACIO ===== */
+function observar(){
+  const parrafos=carta.querySelectorAll('p');
+  const io=new IntersectionObserver(entradas=>{
+    let retraso=0;
+    entradas.forEach(en=>{
+      if(en.isIntersecting){
+        setTimeout(()=>en.target.classList.add('ve'),retraso);
+        retraso+=350;
+        io.unobserve(en.target);
+      }
+    });
+  },{threshold:.25});
+  parrafos.forEach(p=>io.observe(p));
+
+  const cierre=document.getElementById('cierre');
+  new IntersectionObserver((e,o)=>{
+    if(e[0].isIntersecting){cierre.classList.add('ve');o.disconnect();}
+  },{threshold:.4}).observe(cierre);
+}
+</script>
 </body>
 </html>
